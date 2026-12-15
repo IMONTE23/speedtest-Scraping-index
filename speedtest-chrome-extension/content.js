@@ -104,33 +104,42 @@
       .trim();
   }
 
-  function formatCityLocation(countryCell, link) {
+  function extractCountryFromHref(link) {
+    const href = link && link.getAttribute ? link.getAttribute("href") || "" : "";
+    const slugMatch = href.match(/\/global-index\/([^/?#]+)\?city=/i);
+    if (!slugMatch || slugMatch[1].toLowerCase() === "city") return "";
+    let rawSlug = slugMatch[1];
+    try {
+      rawSlug = decodeURIComponent(rawSlug);
+    } catch (_) {}
+    return titleCaseSlug(rawSlug);
+  }
+
+  function parseCityLocation(countryCell, link) {
     const fullText = normalizeLocationText(countryCell && countryCell.textContent);
     const linkText = normalizeLocationText(link && link.textContent);
 
     if (linkText && fullText.length > linkText.length && fullText.startsWith(linkText)) {
       const rest = normalizeLocationText(fullText.slice(linkText.length));
-      if (rest) return `${linkText}, ${rest}`;
+      if (rest) return { city: linkText, country: rest };
     }
 
-    if (fullText.includes(",")) {
-      return fullText;
-    }
-
-    const href = link && link.getAttribute ? link.getAttribute("href") || "" : "";
-    const slugMatch = href.match(/\/global-index\/([^/?#]+)\?city=/i);
-    if (slugMatch && slugMatch[1].toLowerCase() !== "city") {
-      let rawSlug = slugMatch[1];
-      try {
-        rawSlug = decodeURIComponent(rawSlug);
-      } catch (_) {}
-      const countryName = titleCaseSlug(rawSlug);
-      if (countryName && linkText) {
-        return `${linkText}, ${countryName}`;
+    const text = fullText || linkText;
+    const hrefCountry = extractCountryFromHref(link);
+    const lastComma = text.lastIndexOf(",");
+    if (lastComma !== -1) {
+      const before = normalizeLocationText(text.slice(0, lastComma));
+      const after = normalizeLocationText(text.slice(lastComma + 1));
+      if (before && after && !(hrefCountry && /^(?:[A-Za-z]\.){2,}$/.test(after))) {
+        return { city: before, country: after };
       }
     }
 
-    return fullText || linkText;
+    if (hrefCountry && text) {
+      return { city: linkText || fullText, country: hrefCountry };
+    }
+
+    return { city: text, country: "" };
   }
 
   function sortByRank(rows) {
@@ -175,9 +184,11 @@
       const downloadMbps = Number.isFinite(parsedSpeed) ? parsedSpeed : "";
 
       if (href.includes("?city=")) {
+        const { city, country } = parseCityLocation(countryCell, link);
         cityRows.push({
           rank: rank,
-          city: formatCityLocation(countryCell, link),
+          city: city,
+          country: country,
           download_mbps: downloadMbps,
           rank_change: change,
           "yyyy-mm": yyyyMm
@@ -223,7 +234,7 @@
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
-      formatCityLocation,
+      parseCityLocation,
       extractContainerTables,
       scrapeSpeedtestData,
       parseYearMonth

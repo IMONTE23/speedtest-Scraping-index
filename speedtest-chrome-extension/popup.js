@@ -32,8 +32,11 @@ function escapeXml(val) {
 }
 
 function buildSheetXml(rows, locationKey = "country") {
-  const headers = ["rank", locationKey, "download_mbps", "rank_change", "yyyy-mm"];
-  const cols = ["A", "B", "C", "D", "E"];
+  const isCitySheet = locationKey === "city";
+  const headers = isCitySheet
+    ? ["rank", "city", "country", "download_mbps", "rank_change", "yyyy-mm"]
+    : ["rank", locationKey, "download_mbps", "rank_change", "yyyy-mm"];
+  const cols = ["A", "B", "C", "D", "E", "F"];
   const xmlRows = new Array((rows ? rows.length : 0) + 1);
 
   let headerCells = "";
@@ -46,9 +49,11 @@ function buildSheetXml(rows, locationKey = "country") {
     for (let idx = 0; idx < rows.length; idx++) {
       const r = rows[idx];
       const rowNum = idx + 2;
-      const values = [r.rank, r[locationKey] ?? "", r.download_mbps, r.rank_change, r["yyyy-mm"] || ""];
+      const values = isCitySheet
+        ? [r.rank, r.city ?? "", r.country ?? "", r.download_mbps, r.rank_change, r["yyyy-mm"] || ""]
+        : [r.rank, r[locationKey] ?? "", r.download_mbps, r.rank_change, r["yyyy-mm"] || ""];
       let rowCells = "";
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < headers.length; i++) {
         const v = values[i];
         const ref = `${cols[i]}${rowNum}`;
         if (typeof v === "number" && Number.isFinite(v)) {

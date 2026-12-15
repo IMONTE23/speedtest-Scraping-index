@@ -8,8 +8,8 @@ Lightweight Chrome Extension (Manifest V3) for 1-click scraping and 4-sheet Exce
 - 📥 **4-Sheet Excel Export**: Downloads `speedtest_DDMMYY.xlsx` containing:
   1. `mobile_country` (`rank, country, download_mbps, rank_change, yyyy-mm`)
   2. `fixed_country` (`rank, country, download_mbps, rank_change, yyyy-mm`)
-  3. `mobile_city` (`rank, city, download_mbps, rank_change, yyyy-mm`)
-  4. `fixed_city` (`rank, city, download_mbps, rank_change, yyyy-mm`)
+  3. `mobile_city` (`rank, city, country, download_mbps, rank_change, yyyy-mm`)
+  4. `fixed_city` (`rank, city, country, download_mbps, rank_change, yyyy-mm`)
 - 🪶 **Minimal UI**: Only **Scrape Page** and **Excel** buttons — no heavy table rendering or lag.
 
 ## How to Use

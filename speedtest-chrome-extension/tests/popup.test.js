@@ -4,28 +4,38 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { buildSheetXml, buildWorkbookFiles, createZip, initPopupController } = require("../popup.js");
 
-test("buildSheetXml uses 'country' or 'city' header and escapes XML entities", () => {
+test("buildSheetXml uses 5 columns for country and 6 columns (city, country) for city, escaping XML entities", () => {
   const countryXml = buildSheetXml(
     [{ rank: 1, country: "Côte d'Ivoire & Co.", download_mbps: 120.5, rank_change: "+2", "yyyy-mm": "2026-10" }],
     "country"
   );
   assert.match(countryXml, /<c r="B1" t="inlineStr"><is><t>country<\/t><\/is><\/c>/);
+  assert.doesNotMatch(countryXml, /<c r="F1"/);
   assert.match(countryXml, /Côte d&apos;Ivoire &amp; Co\./);
   assert.match(countryXml, /<c r="C2"><v>120\.5<\/v><\/c>/);
 
   const cityXml = buildSheetXml(
-    [{ rank: 7, city: "Bangkok, Thailand", download_mbps: 323.31, rank_change: "+1", "yyyy-mm": "2026-10" }],
+    [{ rank: 7, city: "Bangkok", country: "Thailand", download_mbps: 323.31, rank_change: "+1", "yyyy-mm": "2026-10" }],
     "city"
   );
+  assert.match(cityXml, /<c r="A1" t="inlineStr"><is><t>rank<\/t><\/is><\/c>/);
   assert.match(cityXml, /<c r="B1" t="inlineStr"><is><t>city<\/t><\/is><\/c>/);
-  assert.match(cityXml, /Bangkok, Thailand/);
+  assert.match(cityXml, /<c r="C1" t="inlineStr"><is><t>country<\/t><\/is><\/c>/);
+  assert.match(cityXml, /<c r="D1" t="inlineStr"><is><t>download_mbps<\/t><\/is><\/c>/);
+  assert.match(cityXml, /<c r="E1" t="inlineStr"><is><t>rank_change<\/t><\/is><\/c>/);
+  assert.match(cityXml, /<c r="F1" t="inlineStr"><is><t>yyyy-mm<\/t><\/is><\/c>/);
+  assert.match(cityXml, /<c r="B2" t="inlineStr"><is><t>Bangkok<\/t><\/is><\/c>/);
+  assert.match(cityXml, /<c r="C2" t="inlineStr"><is><t>Thailand<\/t><\/is><\/c>/);
+  assert.match(cityXml, /<c r="D2"><v>323\.31<\/v><\/c>/);
+  assert.match(cityXml, /<c r="E2" t="inlineStr"><is><t>\+1<\/t><\/is><\/c>/);
+  assert.match(cityXml, /<c r="F2" t="inlineStr"><is><t>2026-10<\/t><\/is><\/c>/);
 });
 
 test("buildWorkbookFiles creates valid 4-sheet OpenXML structure even when some sheets are empty", () => {
   const files = buildWorkbookFiles({
     mobile_country: [{ rank: 1, country: "UAE", download_mbps: 600, rank_change: "0", "yyyy-mm": "2026-10" }],
     fixed_country: [],
-    mobile_city: [{ rank: 1, city: "Abu Dhabi, UAE", download_mbps: 674.22, rank_change: "0", "yyyy-mm": "2026-10" }],
+    mobile_city: [{ rank: 1, city: "Abu Dhabi", country: "UAE", download_mbps: 674.22, rank_change: "0", "yyyy-mm": "2026-10" }],
     fixed_city: []
   });
 
@@ -36,7 +46,9 @@ test("buildWorkbookFiles creates valid 4-sheet OpenXML structure even when some 
   assert.match(files["[Content_Types].xml"], /sheet4\.xml/);
   assert.match(files["xl/_rels/workbook.xml.rels"], /Id="rId4".*worksheets\/sheet4\.xml/);
   assert.match(files["xl/worksheets/sheet2.xml"], /<row r="1">.*country.*<\/row>/);
-  assert.match(files["xl/worksheets/sheet4.xml"], /<row r="1">.*city.*<\/row>/);
+  assert.doesNotMatch(files["xl/worksheets/sheet2.xml"], /<row r="1">.*city.*<\/row>/);
+  assert.match(files["xl/worksheets/sheet3.xml"], /<row r="1">.*city.*country.*<\/row>/);
+  assert.match(files["xl/worksheets/sheet4.xml"], /<row r="1">.*city.*country.*<\/row>/);
 
   const zipBytes = createZip(files);
   assert.equal(zipBytes[0], 0x50); // 'P'
@@ -100,8 +112,8 @@ test("initPopupController opens Speedtest link, uses injectImmediately: true, an
           result: {
             mobile_country: [{ rank: 1, country: "Thailand", download_mbps: 180, rank_change: "0" }],
             fixed_country: [{ rank: 2, country: "Singapore", download_mbps: 410, rank_change: "0" }],
-            mobile_city: [{ rank: 48, city: "Bangkok, Thailand", download_mbps: 182.53, rank_change: "+2" }],
-            fixed_city: [{ rank: 7, city: "Bangkok, Thailand", download_mbps: 323.31, rank_change: "+1" }],
+            mobile_city: [{ rank: 48, city: "Bangkok", country: "Thailand", download_mbps: 182.53, rank_change: "+2" }],
+            fixed_city: [{ rank: 7, city: "Bangkok", country: "Thailand", download_mbps: 323.31, rank_change: "+1" }],
             yearMonth: "2026-10"
           }
         }];

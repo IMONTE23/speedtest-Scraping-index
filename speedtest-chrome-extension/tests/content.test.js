@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { formatCityLocation, scrapeSpeedtestData, parseYearMonth } = require("../content.js");
+const { parseCityLocation, scrapeSpeedtestData, parseYearMonth } = require("../content.js");
 
 test("content.js can be evaluated multiple times in the same window context without SyntaxError", () => {
   const code = fs.readFileSync(path.join(__dirname, "../content.js"), "utf8");
@@ -51,26 +51,38 @@ test("parseYearMonth never triggers layout reflow via innerText or serializes in
   assert.equal(innerHtmlAccessed, false);
 });
 
-test("formatCityLocation normalizes inline comma, split span without comma, and href slug fallback", () => {
+test("parseCityLocation splits city and country across inline comma, split span without comma, and href slug fallback", () => {
   const makeCell = (fullText, linkText, href) => ({
     textContent: fullText,
     querySelector: () => ({ textContent: linkText, getAttribute: () => href })
   });
 
   const c1 = makeCell("  Bangkok ,  Thailand \n", "Bangkok", "/global-index/thailand?city=Bangkok#fixed");
-  assert.equal(formatCityLocation(c1, c1.querySelector("a")), "Bangkok, Thailand");
+  assert.deepEqual(parseCityLocation(c1, c1.querySelector("a")), { city: "Bangkok", country: "Thailand" });
 
   const c2 = makeCell("Abu Dhabi   United Arab Emirates", "Abu Dhabi", "/global-index/united-arab-emirates?city=Abu+Dhabi#mobile");
-  assert.equal(formatCityLocation(c2, c2.querySelector("a")), "Abu Dhabi, United Arab Emirates");
+  assert.deepEqual(parseCityLocation(c2, c2.querySelector("a")), { city: "Abu Dhabi", country: "United Arab Emirates" });
 
   const c3 = makeCell("Bangkok", "Bangkok", "/global-index/thailand?city=Bangkok#mobile");
-  assert.equal(formatCityLocation(c3, c3.querySelector("a")), "Bangkok, Thailand");
+  assert.deepEqual(parseCityLocation(c3, c3.querySelector("a")), { city: "Bangkok", country: "Thailand" });
 
   const c4 = makeCell("Bangkok, , Thailand", "Bangkok,", "/global-index/thailand?city=Bangkok#mobile");
-  assert.equal(formatCityLocation(c4, c4.querySelector("a")), "Bangkok, Thailand");
+  assert.deepEqual(parseCityLocation(c4, c4.querySelector("a")), { city: "Bangkok", country: "Thailand" });
 
   const c5 = makeCell("Washington, D.C.United States", "Washington, D.C.", "/global-index/united-states?city=Washington#mobile");
-  assert.equal(formatCityLocation(c5, c5.querySelector("a")), "Washington, D.C., United States");
+  assert.deepEqual(parseCityLocation(c5, c5.querySelector("a")), { city: "Washington, D.C.", country: "United States" });
+
+  const c6 = makeCell("Bangkok, Thailand", "Bangkok, Thailand", "/global-index/thailand?city=Bangkok#mobile");
+  assert.deepEqual(parseCityLocation(c6, c6.querySelector("a")), { city: "Bangkok", country: "Thailand" });
+
+  const c7 = makeCell("Washington, D.C., United States", "Washington, D.C., United States", "/global-index/united-states?city=Washington#mobile");
+  assert.deepEqual(parseCityLocation(c7, c7.querySelector("a")), { city: "Washington, D.C.", country: "United States" });
+
+  const c8 = makeCell("Washington, D.C.", "Washington, D.C.", "/global-index/united-states?city=Washington#mobile");
+  assert.deepEqual(parseCityLocation(c8, c8.querySelector("a")), { city: "Washington, D.C.", country: "United States" });
+
+  const c9 = makeCell("Castries, St. Lucia", "Castries, St. Lucia", "/global-index/saint-lucia?city=Castries#mobile");
+  assert.deepEqual(parseCityLocation(c9, c9.querySelector("a")), { city: "Castries", country: "St. Lucia" });
 });
 
 test("scrapeSpeedtestData extracts all 4 datasets in a single pass per container", () => {
@@ -148,14 +160,16 @@ test("scrapeSpeedtestData extracts all 4 datasets in a single pass per container
   });
   assert.deepEqual(res.mobile_city, [{
     rank: 1,
-    city: "Abu Dhabi, United Arab Emirates",
+    city: "Abu Dhabi",
+    country: "United Arab Emirates",
     download_mbps: 674.22,
     rank_change: "0",
     "yyyy-mm": "2026-10"
   }]);
   assert.deepEqual(res.fixed_city, [{
     rank: 7,
-    city: "Bangkok, Thailand",
+    city: "Bangkok",
+    country: "Thailand",
     download_mbps: 323.31,
     rank_change: "+1",
     "yyyy-mm": "2026-10"
