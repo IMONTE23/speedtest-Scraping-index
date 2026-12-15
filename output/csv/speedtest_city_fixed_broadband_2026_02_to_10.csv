@@ -1,5 +1,5 @@
 rank,city,country,download_mbps,rank_change,yyyy-mm
-1,Valpas,Chile,430.16,+8,2026-07
+1,Valparaíso,Chile,430.16,+8,2026-07
 2,Abu Dhabi,United Arab Emirates,403.68,0,2026-07
 3,Haifa,Israel,352.31,+2,2026-07
 4,Lyon,France,347.77,-1,2026-07
@@ -97,7 +97,7 @@ rank,city,country,download_mbps,rank_change,yyyy-mm
 96,Oran,Algeria,98.93,+4,2026-07
 97,Athens,Greece,98.91,-5,2026-07
 98,San Pedro Sula,Honduras,98.78,+1,2026-07
-99,Soffa,Bulgaria,98.5,-4,2026-07
+99,Sofia,Bulgaria,98.5,-4,2026-07
 100,Istanbul,Türkiye,96.58,+1,2026-07
 101,Muscat,Oman,96.27,-3,2026-07
 102,Alexandria,Egypt,96.06,+11,2026-07
@@ -190,7 +190,7 @@ rank,city,country,download_mbps,rank_change,yyyy-mm
 189,Misrata,Libya,10.0,-1,2026-07
 190,Kabul,Afghanistan,5.46,-1,2026-07
 191,Sanaa,Yemen,5.26,-1,2026-07
-1,valparso,Chile,416.81,+8,2026-08
+1,Valparaíso,Chile,416.81,+8,2026-08
 2,Abu Dhabi,United Arab Emirates,408.67,0,2026-08
 3,Lyon,France,365.46,+1,2026-08
 4,Haifa,Israel,356.87,-1,2026-08
@@ -547,7 +547,7 @@ rank,city,country,download_mbps,rank_change,yyyy-mm
 162,Lagos,Nigeria,34.59,-1,2026-09
 163,Kano,Nigeria,33.32,-1,2026-09
 164,Mwanza,Tanzania,33.02,+2,2026-09
-165,Mosul,Iran,32.23,+2,2026-09
+165,Mosul,Iraq,32.23,+2,2026-09
 166,Lusaka,Zambia,32.13,-1,2026-09
 167,Colombo,Sri Lanka,30.96,-3,2026-09
 168,Bamako,Mali,30.95,+2,2026-09
