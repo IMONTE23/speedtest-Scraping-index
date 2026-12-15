@@ -1,0 +1,599 @@
+rank,city,country,download_mbps,rank_change,yyyy-mm
+1,Abu Dhabi,United Arab Emirates,694.14,0,2026-07
+2,Al-Rayyan,Qatar,637.89,0,2026-07
+3,Doha,Qatar,548.27,0,2026-07
+4,Dubai,United Arab Emirates,506.61,0,2026-07
+5,Stockholm,Sweden,415.16,0,2026-07
+6,Rio de Janeiro,Brazil,372.95,0,2026-07
+7,Kuwait City,Kuwait,362.71,0,2026-07
+8,Skopje,North Macedonia,358.63,0,2026-07
+9,São Paulo,Brazil,347.22,0,2026-07
+10,Hanoi,Vietnam,339.47,+33,2026-07
+11,Belgrade,Serbia,328.26,0,2026-07
+12,Seoul,South Korea,325.29,-2,2026-07
+13,Sofia,Bulgaria,304.3,0,2026-07
+14,Porto,Portugal,303.84,-2,2026-07
+15,Riyadh,Saudi Arabia,300.34,-1,2026-07
+16,Zagreb,Croatia,295.42,+2,2026-07
+17,Gothenburg,Sweden,275.63,-2,2026-07
+18,Antwerp,Belgium,265.42,+6,2026-07
+19,Manama,Bahrain,259.42,0,2026-07
+20,Lisbon,Portugal,258.22,-4,2026-07
+21,Jeddah,Saudi Arabia,256.95,+1,2026-07
+22,Istanbul,Türkiye,255.71,-5,2026-07
+23,Shanghai,China,255.4,-3,2026-07
+24,Copenhagen,Denmark,252.58,-3,2026-07
+25,Oslo,Norway,250.75,-2,2026-07
+26,Muscat,Oman,240.33,0,2026-07
+27,Warsaw,Poland,234.42,+1,2026-07
+28,New York,United States,234.31,-1,2026-07
+29,Santo Domingo,Dominican Republic,224.58,0,2026-07
+30,Rotterdam,Netherlands,224.25,+4,2026-07
+31,Beijing,China,220.82,+1,2026-07
+32,Los Angeles,United States,215.72,-2,2026-07
+33,Busan,South Korea,211.27,+4,2026-07
+34,Vilnius,Lithuania,210.26,-3,2026-07
+35,Buenos Aires,Argentina,207.87,+3,2026-07
+36,Tbilisi,Georgia,206.87,0,2026-07
+37,Ankara,Türkiye,206.41,-12,2026-07
+38,Helsinki,Finland,203.57,-3,2026-07
+39,Riga,Latvia,200.22,-6,2026-07
+40,Paris,France,197.88,0,2026-07
+41,Oran,Algeria,197.09,+12,2026-07
+42,Algiers Province,Algeria,194.57,-1,2026-07
+43,Santiago de los Caballeros,Dominican Republic,191.49,-6,2026-07
+44,Thessaloniki,Greece,189.96,+6,2026-07
+45,Bangkok,Thailand,187.68,-1,2026-07
+46,Auckland,New Zealand,186.85,+1,2026-07
+47,Kraków,Poland,185.72,-5,2026-07
+48,Amsterdam,Netherlands,185.61,-3,2026-07
+49,Brussels,Belgium,179.5,-3,2026-07
+50,Athens,Greece,175.39,-1,2026-07
+51,Lyon,France,171.47,-3,2026-07
+52,Chon Buri,Thailand,170.64,0,2026-07
+53,Delhi,India,166.66,-2,2026-07
+54,Rabat,Morocco,166.48,+1,2026-07
+55,Kyiv,Ukraine,161.39,+50,2026-07
+56,Johor Bahru,Malaysia,160.51,+1,2026-07
+57,Kuala Lumpur,Malaysia,158.49,+6,2026-07
+58,Ho Chi Minh City,Vietnam,158.0,-2,2026-07
+59,Zürich,Switzerland,157.26,0,2026-07
+60,Madrid,Spain,156.45,-2,2026-07
+61,Kharkiv,Ukraine,156.13,+6,2026-07
+62,Milan,Italy,155.46,-1,2026-07
+63,Dublin,Ireland,153.28,-9,2026-07
+64,Prague,Czechia,150.62,-2,2026-07
+65,Barcelona,Spain,146.37,-1,2026-07
+66,Toronto,Canada,145.46,-6,2026-07
+67,Budapest,Hungary,145.02,+2,2026-07
+68,Casablanca,Morocco,142.6,-3,2026-07
+69,Vienna,Austria,142.2,-3,2026-07
+70,Phnom Penh,Cambodia,141.5,-2,2026-07
+71,Berlin,Germany,140.19,0,2026-07
+72,Melbourne,Australia,137.07,-1,2026-07
+73,Taipei,Taiwan,133.08,-3,2026-07
+74,Sydney,Australia,132.82,-1,2026-07
+75,Colombo,Sri Lanka,129.7,-3,2026-07
+76,Rome,Italy,129.65,0,2026-07
+77,Hamburg,Germany,123.39,0,2026-07
+78,Montreal,Canada,121.57,-4,2026-07
+79,Baku,Azerbaijan,121.54,-1,2026-07
+80,Astana,Kazakhstan,120.16,-3,2026-07
+81,Tel Aviv-Yafo,Israel,119.51,-6,2026-07
+82,Bucharest,Romania,117.28,0,2026-07
+83,Almaty,Kazakhstan,116.92,-3,2026-07
+84,Manchester,United Kingdom,116.89,-3,2026-07
+85,Guatemala City,Guatemala,115.12,-6,2026-07
+86,Dushanbe,Tajikistan,114.55,0,2026-07
+87,Osaka,Japan,112.97,-6,2026-07
+88,Mumbai,India,112.49,-4,2026-07
+89,New Taipei,Taiwan,108.14,-4,2026-07
+90,Chișinău,Moldova,107.28,-2,2026-07
+91,London,United Kingdom,105.58,-5,2026-07
+92,Córdoba,Argentina,105.46,+3,2026-07
+93,Santiago,Chile,103.66,-6,2026-07
+94,Geneva,Switzerland,102.26,-5,2026-07
+95,Samarkand,Uzbekistan,97.95,-4,2026-07
+96,Tashkent,Uzbekistan,95.34,-4,2026-07
+97,Baghdad,Iraq,92.01,-4,2026-07
+98,Manila,Philippines,91.3,0,2026-07
+99,Mosul,Iraq,89.79,-3,2026-07
+100,Cape Town,South Africa,86.72,-6,2026-07
+101,Lima,Peru,86.57,+6,2026-07
+102,Haifa,Israel,86.54,-12,2026-07
+103,Tokyo,Japan,82.28,-1,2026-07
+104,Tunis,Tunisia,82.22,-1,2026-07
+105,Yerevan,Armenia,81.72,-5,2026-07
+106,Guayaquil,Ecuador,80.37,-5,2026-07
+107,Bekasi,Indonesia,80.29,+2,2026-07
+108,Lagos,Nigeria,79.78,-9,2026-07
+109,Valparaíso,Chile,79.77,-12,2026-07
+110,San José,Costa Rica,78.06,-4,2026-07
+111,South Jakarta,Indonesia,75.09,-7,2026-07
+112,Davao City,Philippines,74.33,0,2026-07
+113,Johannesburg,South Africa,71.21,-5,2026-07
+114,Sfax,Tunisia,69.15,-1,2026-07
+115,Arequipa,Peru,68.26,+2,2026-07
+116,Quito,Ecuador,67.95,-6,2026-07
+117,Bogotá,Colombia,63.24,-3,2026-07
+118,Amman,Jordan,59.02,-3,2026-07
+119,Medellín,Colombia,56.83,-1,2026-07
+120,Bishkek,Kyrgyzstan,54.88,+1,2026-07
+121,Zarqa,Jordan,54.62,-2,2026-07
+122,Vientiane,Laos,52.78,-2,2026-07
+123,Dhaka,Bangladesh,51.15,+2,2026-07
+124,Cairo,Egypt,51.14,-2,2026-07
+125,Alexandria,Egypt,50.5,-1,2026-07
+126,Guadalajara,Mexico,49.81,-3,2026-07
+127,Beirut,Lebanon,47.09,0,2026-07
+128,Kano,Nigeria,46.41,+1,2026-07
+129,San Pedro Sula,Honduras,45.48,-1,2026-07
+130,Chattogram,Bangladesh,45.46,-4,2026-07
+131,Dar es Salaam,Tanzania,43.88,0,2026-07
+132,Lahore,Pakistan,41.51,+1,2026-07
+133,Karachi,Pakistan,40.94,+2,2026-07
+134,Caracas,Venezuela,40.75,-4,2026-07
+135,Panama City,Panama,40.18,+2,2026-07
+136,Khartoum,Sudan,39.39,-5,2026-07
+137,Tegucigalpa,Honduras,37.99,-5,2026-07
+138,Mexico City,Mexico,37.47,-4,2026-07
+139,San Salvador,El Salvador,34.13,-3,2026-07
+140,Maracaibo,Venezuela,33.21,-2,2026-07
+141,Asunción,Paraguay,31.81,0,2026-07
+142,Mwanza,Tanzania,28.32,0,2026-07
+143,Managua,Nicaragua,27.16,-4,2026-07
+144,Santa Cruz de la Sierra,Bolivia,26.3,-3,2026-07
+145,Tripoli,Libya,25.08,-5,2026-07
+146,Herat,Afghanistan,22.87,-4,2026-07
+147,Kabul,Afghanistan,21.11,-4,2026-07
+148,Misrata,Libya,18.75,-4,2026-07
+149,La Paz,Bolivia,15.54,-4,2026-07
+1,Abu Dhabi,United Arab Emirates,702.28,0,2026-08
+2,Al-Rayyan,Qatar,625.63,0,2026-08
+3,Doha,Qatar,532.09,0,2026-08
+4,Dubai,United Arab Emirates,522.64,0,2026-08
+5,Hanoi,Vietnam,493.37,+5,2026-08
+6,Stockholm,Sweden,411.79,-1,2026-08
+7,Kuwait City,Kuwait,376.36,0,2026-08
+8,Skopje,North Macedonia,370.71,0,2026-08
+9,Rio de Janeiro,Brazil,366.96,-3,2026-08
+10,Belgrade,Serbia,356.61,+1,2026-08
+11,São Paulo,Brazil,351.87,-2,2026-08
+12,Zagreb,Croatia,339.6,+4,2026-08
+13,Seoul,South Korea,327.16,-1,2026-08
+14,Sofia,Bulgaria,312.89,-1,2026-08
+15,Riyadh,Saudi Arabia,294.57,0,2026-08
+16,Porto,Portugal,286.11,-2,2026-08
+17,Gothenburg,Sweden,262.61,0,2026-08
+18,Antwerp,Belgium,262.34,0,2026-08
+19,Jeddah,Saudi Arabia,261.52,+2,2026-08
+20,Copenhagen,Denmark,253.14,+4,2026-08
+21,Kyiv,Ukraine,252.46,+34,2026-08
+22,Lisbon,Portugal,250.16,-2,2026-08
+23,Istanbul,Türkiye,248.97,-1,2026-08
+24,Oslo,Norway,248.09,+1,2026-08
+25,Muscat,Oman,247.3,+1,2026-08
+26,Manama,Bahrain,244.88,-7,2026-08
+27,Warsaw,Poland,238.02,0,2026-08
+28,New York,United States,234.78,0,2026-08
+29,Santo Domingo,Dominican Republic,230.8,0,2026-08
+30,Shanghai,China,225.18,-7,2026-08
+31,Rotterdam,Netherlands,223.28,-1,2026-08
+32,Busan,South Korea,222.64,+1,2026-08
+33,Beijing,China,217.06,-2,2026-08
+34,Tbilisi,Georgia,213.45,+2,2026-08
+35,Thessaloniki,Greece,211.66,+9,2026-08
+36,Paris,France,211.31,+4,2026-08
+37,Vilnius,Lithuania,210.97,-3,2026-08
+38,Buenos Aires,Argentina,209.54,-3,2026-08
+39,Oran,Algeria,208.33,+2,2026-08
+40,Los Angeles,United States,207.61,-8,2026-08
+41,Riga,Latvia,205.29,-2,2026-08
+42,Helsinki,Finland,199.27,-4,2026-08
+43,Kraków,Poland,187.8,+4,2026-08
+44,Amsterdam,Netherlands,186.55,+4,2026-08
+45,Ankara,Türkiye,186.13,-8,2026-08
+46,Lyon,France,183.49,+5,2026-08
+47,Bangkok,Thailand,183.28,-2,2026-08
+48,Auckland,New Zealand,182.93,-2,2026-08
+49,Athens,Greece,182.26,+1,2026-08
+50,Phnom Penh,Cambodia,182.2,+20,2026-08
+51,Algiers Province,Algeria,180.63,-9,2026-08
+52,Santiago de los Caballeros,Dominican Republic,180.08,-9,2026-08
+53,Brussels,Belgium,179.38,-6,2026-08
+54,Ho Chi Minh City,Vietnam,175.91,+4,2026-08
+55,Kuala Lumpur,Malaysia,173.55,+2,2026-08
+56,Madrid,Spain,172.16,+4,2026-08
+57,Kharkiv,Ukraine,172.08,+4,2026-08
+58,Chon Buri,Thailand,171.62,-6,2026-08
+59,Rabat,Morocco,170.23,-5,2026-08
+60,Milan,Italy,164.53,+2,2026-08
+61,Johor Bahru,Malaysia,163.91,-5,2026-08
+62,Delhi,India,160.43,-9,2026-08
+63,Zürich,Switzerland,159.57,-4,2026-08
+64,Budapest,Hungary,158.85,+3,2026-08
+65,Barcelona,Spain,152.7,0,2026-08
+66,Dublin,Ireland,149.74,-3,2026-08
+67,Prague,Czechia,147.14,-3,2026-08
+68,Berlin,Germany,144.29,+3,2026-08
+69,Toronto,Canada,144.12,-3,2026-08
+70,Vienna,Austria,143.61,-1,2026-08
+71,Casablanca,Morocco,140.95,-3,2026-08
+72,Rome,Italy,140.63,+4,2026-08
+73,Melbourne,Australia,139.5,-1,2026-08
+74,Sydney,Australia,136.75,0,2026-08
+75,Taipei,Taiwan,130.88,-2,2026-08
+76,Colombo,Sri Lanka,129.76,-1,2026-08
+77,Hamburg,Germany,128.49,0,2026-08
+78,Baku,Azerbaijan,122.6,+1,2026-08
+79,Bucharest,Romania,122.12,+3,2026-08
+80,Córdoba,Argentina,121.81,+12,2026-08
+81,Montreal,Canada,121.49,-3,2026-08
+82,Manchester,United Kingdom,121.39,+2,2026-08
+83,Astana,Kazakhstan,121.07,-3,2026-08
+84,Almaty,Kazakhstan,119.03,-1,2026-08
+85,Tel Aviv-Yafo,Israel,118.87,-4,2026-08
+86,Osaka,Japan,114.96,+1,2026-08
+87,Guatemala City,Guatemala,113.62,-2,2026-08
+88,Mumbai,India,110.33,0,2026-08
+89,Geneva,Switzerland,108.69,+5,2026-08
+90,London,United Kingdom,108.19,+1,2026-08
+91,New Taipei,Taiwan,107.45,-2,2026-08
+92,Samarkand,Uzbekistan,106.46,+3,2026-08
+93,Dushanbe,Tajikistan,104.51,-7,2026-08
+94,Chișinău,Moldova,104.14,-4,2026-08
+95,Santiago,Chile,102.76,-2,2026-08
+96,Tashkent,Uzbekistan,97.16,0,2026-08
+97,Manila,Philippines,95.2,+1,2026-08
+98,Lima,Peru,94.47,+3,2026-08
+99,Baghdad,Iraq,93.42,-2,2026-08
+100,Mosul,Iraq,92.17,-1,2026-08
+101,Bekasi,Indonesia,90.8,+6,2026-08
+102,Cape Town,South Africa,88.08,-2,2026-08
+103,Yerevan,Armenia,86.33,+2,2026-08
+104,Tunis,Tunisia,85.29,0,2026-08
+105,Arequipa,Peru,85.28,+10,2026-08
+106,Guayaquil,Ecuador,84.91,0,2026-08
+107,Haifa,Israel,83.81,-5,2026-08
+108,San José,Costa Rica,83.63,+2,2026-08
+109,Tokyo,Japan,81.98,-6,2026-08
+110,South Jakarta,Indonesia,77.0,+1,2026-08
+111,Lagos,Nigeria,76.34,-3,2026-08
+112,Valparaíso,Chile,75.78,-3,2026-08
+113,Davao City,Philippines,74.67,-1,2026-08
+114,Johannesburg,South Africa,69.67,-1,2026-08
+115,Quito,Ecuador,69.38,+1,2026-08
+116,Sfax,Tunisia,64.7,-2,2026-08
+117,Bogotá,Colombia,61.54,0,2026-08
+118,Amman,Jordan,58.87,0,2026-08
+119,Medellín,Colombia,57.64,0,2026-08
+120,Zarqa,Jordan,55.47,+1,2026-08
+121,Bishkek,Kyrgyzstan,54.96,-1,2026-08
+122,Dhaka,Bangladesh,53.9,+1,2026-08
+123,Vientiane,Laos,53.64,-1,2026-08
+124,Alexandria,Egypt,51.45,+1,2026-08
+125,Cairo,Egypt,51.17,-1,2026-08
+126,Guadalajara,Mexico,50.99,0,2026-08
+127,San Pedro Sula,Honduras,48.09,+2,2026-08
+128,Beirut,Lebanon,46.77,-1,2026-08
+129,Kano,Nigeria,45.93,-1,2026-08
+130,Chattogram,Bangladesh,44.63,0,2026-08
+131,Karachi,Pakistan,44.09,+2,2026-08
+132,Dar es Salaam,Tanzania,43.94,-1,2026-08
+133,Panama City,Panama,43.34,+2,2026-08
+134,Lahore,Pakistan,43.11,-2,2026-08
+135,Mexico City,Mexico,42.16,+3,2026-08
+136,Tegucigalpa,Honduras,39.44,+1,2026-08
+137,Accra,Ghana,39.21,0,2026-08
+138,Caracas,Venezuela,38.76,-4,2026-08
+139,Maracaibo,Venezuela,35.54,+1,2026-08
+140,Kumasi,Ghana,35.25,0,2026-08
+141,Mwanza,Tanzania,34.42,+1,2026-08
+142,San Salvador,El Salvador,33.8,-3,2026-08
+143,Santa Cruz de la Sierra,Bolivia,32.09,+1,2026-08
+144,Managua,Nicaragua,28.29,-1,2026-08
+145,Tripoli,Libya,25.58,0,2026-08
+146,Herat,Afghanistan,22.64,0,2026-08
+147,La Paz,Bolivia,21.94,+2,2026-08
+148,Kabul,Afghanistan,19.94,-1,2026-08
+149,Misrata,Libya,19.26,-1,2026-08
+1,Abu Dhabi,United Arab Emirates,683.07,0,2026-09
+2,Al-Rayyan,Qatar,628.73,0,2026-09
+3,Dubai,United Arab Emirates,547.35,+1,2026-09
+4,Doha,Qatar,523.1,-1,2026-09
+5,Hanoi,Vietnam,425.26,0,2026-09
+6,Kuwait City,Kuwait,384.65,+1,2026-09
+7,Skopje,North Macedonia,375.79,+1,2026-09
+8,Belgrade,Serbia,374.71,+2,2026-09
+9,Rio de Janeiro,Brazil,363.28,0,2026-09
+10,Zagreb,Croatia,358.54,+2,2026-09
+11,São Paulo,Brazil,357.22,0,2026-09
+12,Stockholm,Sweden,343.65,-6,2026-09
+13,Seoul,South Korea,325.9,0,2026-09
+14,Sofia,Bulgaria,320.34,0,2026-09
+15,Riyadh,Saudi Arabia,289.07,0,2026-09
+16,Kyiv,Ukraine,270.75,+5,2026-09
+17,Porto,Portugal,264.67,-1,2026-09
+18,Jeddah,Saudi Arabia,263.26,-1,2026-09
+19,Copenhagen,Denmark,261.19,+1,2026-09
+20,Antwerp,Belgium,260.42,-1,2026-09
+21,Gothenburg,Sweden,255.27,-3,2026-09
+22,Oslo,Norway,246.81,+1,2026-09
+23,Istanbul,Türkiye,244.66,-1,2026-09
+24,Santo Domingo,Dominican Republic,244.16,+5,2026-09
+25,Warsaw,Poland,242.75,+2,2026-09
+26,Muscat,Oman,240.87,-1,2026-09
+27,Lisbon,Portugal,239.93,-3,2026-09
+28,New York,United States,238.95,0,2026-09
+29,Manama,Bahrain,227.57,-3,2026-09
+30,Rotterdam,Netherlands,226.16,0,2026-09
+31,Oran,Algeria,222.39,+4,2026-09
+32,Paris,France,219.67,+4,2026-09
+33,Thessaloniki,Greece,219.28,+4,2026-09
+34,Busan,South Korea,216.55,0,2026-09
+35,Phnom Penh,Cambodia,216.0,+11,2026-09
+36,Los Angeles,United States,207.68,+4,2026-09
+37,Tbilisi,Georgia,207.25,-4,2026-09
+38,Lyon,France,206.85,+11,2026-09
+39,Vilnius,Lithuania,206.6,-1,2026-09
+40,Shanghai,China,204.19,-9,2026-09
+41,Riga,Latvia,200.16,0,2026-09
+42,Kraków,Poland,197.95,+1,2026-09
+43,Beijing,China,194.62,-11,2026-09
+44,Helsinki,Finland,194.28,-2,2026-09
+45,Buenos Aires,Argentina,193.74,-6,2026-09
+46,Ho Chi Minh City,Vietnam,191.41,+8,2026-09
+47,Athens,Greece,190.27,+3,2026-09
+48,Kuala Lumpur,Malaysia,187.74,+7,2026-09
+49,Auckland,New Zealand,185.41,-2,2026-09
+50,Ankara,Türkiye,182.97,-5,2026-09
+51,Brussels,Belgium,182.96,+2,2026-09
+52,Bangkok,Thailand,182.55,-4,2026-09
+53,Amsterdam,Netherlands,181.62,-9,2026-09
+54,Madrid,Spain,180.12,+2,2026-09
+55,Chon Buri,Thailand,170.82,+2,2026-09
+56,Zürich,Switzerland,167.48,+6,2026-09
+57,Johor Bahru,Malaysia,165.9,+4,2026-09
+58,Milan,Italy,165.44,+2,2026-09
+59,Kharkiv,Ukraine,165.04,-1,2026-09
+60,Santiago de los Caballeros,Dominican Republic,164.38,-8,2026-09
+61,Rabat,Morocco,163.52,-2,2026-09
+62,Budapest,Hungary,163.15,+2,2026-09
+63,Barcelona,Spain,161.56,+2,2026-09
+64,Algiers Province,Algeria,156.8,-13,2026-09
+65,Delhi,India,156.62,-2,2026-09
+66,Prague,Czechia,147.51,0,2026-09
+67,Berlin,Germany,146.54,0,2026-09
+68,Toronto,Canada,145.44,+1,2026-09
+69,Melbourne,Australia,144.43,+4,2026-09
+70,Vienna,Austria,144.2,0,2026-09
+71,Dublin,Ireland,143.86,-3,2026-09
+72,Rome,Italy,143.67,0,2026-09
+73,Casablanca,Morocco,141.56,-2,2026-09
+74,Sydney,Australia,140.2,0,2026-09
+75,Córdoba,Argentina,133.34,+8,2026-09
+76,Colombo,Sri Lanka,131.96,0,2026-09
+77,Geneva,Switzerland,131.64,+12,2026-09
+78,Hamburg,Germany,131.05,-1,2026-09
+79,Manchester,United Kingdom,130.37,+3,2026-09
+80,Taipei,Taiwan,129.87,-5,2026-09
+81,Bucharest,Romania,125.96,-1,2026-09
+82,Tel Aviv-Yafo,Israel,125.25,+2,2026-09
+83,Montreal,Canada,123.74,-4,2026-09
+84,Guatemala City,Guatemala,123.53,+3,2026-09
+85,Baku,Azerbaijan,122.03,-7,2026-09
+86,Astana,Kazakhstan,121.19,-5,2026-09
+87,Osaka,Japan,117.92,-1,2026-09
+88,Almaty,Kazakhstan,115.29,-3,2026-09
+89,Mumbai,India,112.98,-1,2026-09
+90,London,United Kingdom,112.24,0,2026-09
+91,New Taipei,Taiwan,107.87,0,2026-09
+92,Santiago,Chile,105.75,+3,2026-09
+93,Lima,Peru,105.66,+5,2026-09
+94,Chișinău,Moldova,103.5,0,2026-09
+95,Samarkand,Uzbekistan,102.3,-3,2026-09
+96,Bekasi,Indonesia,98.89,+5,2026-09
+97,Tashkent,Uzbekistan,98.68,-1,2026-09
+98,Manila,Philippines,96.11,-1,2026-09
+99,Guayaquil,Ecuador,95.83,+5,2026-09
+100,Baghdad,Iraq,93.54,-1,2026-09
+101,Mosul,Iraq,92.01,-1,2026-09
+102,San José,Costa Rica,90.84,+6,2026-09
+103,Haifa,Israel,89.52,+3,2026-09
+104,Arequipa,Peru,88.65,+3,2026-09
+105,Tunis,Tunisia,86.98,0,2026-09
+106,Cape Town,South Africa,86.4,-4,2026-09
+107,Yerevan,Armenia,85.28,-4,2026-09
+108,Tokyo,Japan,85.23,+1,2026-09
+109,South Jakarta,Indonesia,83.18,+1,2026-09
+110,Davao City,Philippines,76.67,+3,2026-09
+111,Lagos,Nigeria,76.44,0,2026-09
+112,Valparaíso,Chile,74.39,0,2026-09
+113,Nairobi,Kenya,71.56,0,2026-09
+114,Quito,Ecuador,71.2,+1,2026-09
+115,Johannesburg,South Africa,70.9,-1,2026-09
+116,Medellín,Colombia,64.63,+3,2026-09
+117,Bogotá,Colombia,62.74,0,2026-09
+118,Sfax,Tunisia,61.28,-2,2026-09
+119,Amman,Jordan,60.07,-1,2026-09
+120,Zarqa,Jordan,58.81,0,2026-09
+121,Dhaka,Bangladesh,57.23,+1,2026-09
+122,Vientiane,Laos,56.82,+1,2026-09
+123,Bishkek,Kyrgyzstan,55.17,-2,2026-09
+124,Alexandria,Egypt,53.59,0,2026-09
+125,Cairo,Egypt,53.35,0,2026-09
+126,Mombasa,Kenya,53.05,0,2026-09
+127,Kano,Nigeria,52.26,+2,2026-09
+128,San Pedro Sula,Honduras,51.43,-1,2026-09
+129,Beirut,Lebanon,48.55,-1,2026-09
+130,Guadalajara,Mexico,48.41,-4,2026-09
+131,Chattogram,Bangladesh,46.53,-1,2026-09
+132,Mexico City,Mexico,45.12,+3,2026-09
+133,Dar es Salaam,Tanzania,44.9,-2,2026-09
+134,Karachi,Pakistan,44.42,-2,2026-09
+135,Lahore,Pakistan,43.88,-2,2026-09
+136,Panama City,Panama,41.5,-2,2026-09
+137,Tegucigalpa,Honduras,40.29,-1,2026-09
+138,Caracas,Venezuela,39.82,-1,2026-09
+139,Santa Cruz de la Sierra,Bolivia,37.45,+4,2026-09
+140,Maracaibo,Venezuela,36.32,-1,2026-09
+141,San Salvador,El Salvador,35.58,0,2026-09
+142,Accra,Ghana,35.51,-4,2026-09
+143,Kumasi,Ghana,35.46,-3,2026-09
+144,Managua,Nicaragua,31.68,0,2026-09
+145,Mwanza,Tanzania,31.33,-3,2026-09
+146,Asunción,Paraguay,29.4,0,2026-09
+147,Tripoli,Libya,25.72,-2,2026-09
+148,La Paz,Bolivia,24.53,-1,2026-09
+149,Herat,Afghanistan,21.51,-3,2026-09
+150,Kabul,Afghanistan,20.44,-2,2026-09
+151,Misrata,Libya,18.09,-2,2026-09
+1,Abu Dhabi,United Arab Emirates,674.11,0,2026-10
+2,Al-Rayyan,Qatar,590.42,0,2026-10
+3,Dubai,United Arab Emirates,576.12,0,2026-10
+4,Doha,Qatar,526.54,0,2026-10
+5,Kuwait City,Kuwait,383.84,0,2026-10
+6,Rio de Janeiro,Brazil,366.0,+2,2026-10
+7,Belgrade,Serbia,365.63,0,2026-10
+8,Skopje,North Macedonia,355.68,-2,2026-10
+9,São Paulo,Brazil,352.2,+1,2026-10
+10,Zagreb,Croatia,334.54,-1,2026-10
+11,Stockholm,Sweden,330.57,0,2026-10
+12,Seoul,South Korea,327.04,0,2026-10
+13,Sofia,Bulgaria,318.61,0,2026-10
+14,Riyadh,Saudi Arabia,279.46,0,2026-10
+15,Jeddah,Saudi Arabia,268.96,+2,2026-10
+16,Gothenburg,Sweden,259.42,+4,2026-10
+17,Porto,Portugal,258.17,-1,2026-10
+18,Copenhagen,Denmark,252.9,0,2026-10
+19,Oran,Algeria,247.7,+11,2026-10
+20,Oslo,Norway,245.87,+1,2026-10
+21,New York,United States,243.37,+6,2026-10
+22,Muscat,Oman,243.23,+3,2026-10
+23,Lisbon,Portugal,241.61,+3,2026-10
+24,Phnom Penh,Cambodia,236.65,+10,2026-10
+25,Antwerp,Belgium,235.61,-6,2026-10
+26,Istanbul,Türkiye,235.6,-4,2026-10
+27,Warsaw,Poland,233.07,-3,2026-10
+28,Manama,Bahrain,232.86,0,2026-10
+29,Kyiv,Ukraine,225.76,-14,2026-10
+30,Santo Domingo,Dominican Republic,225.61,-7,2026-10
+31,Rotterdam,Netherlands,220.69,-2,2026-10
+32,Busan,South Korea,216.6,+1,2026-10
+33,Paris,France,214.49,-2,2026-10
+34,Los Angeles,United States,207.23,+1,2026-10
+35,Kraków,Poland,203.35,+6,2026-10
+36,Auckland,New Zealand,203.32,+11,2026-10
+37,Lyon,France,202.9,0,2026-10
+38,Riga,Latvia,201.8,+2,2026-10
+39,Vilnius,Lithuania,199.5,-1,2026-10
+40,Helsinki,Finland,195.01,+3,2026-10
+41,Ho Chi Minh City,Vietnam,194.57,+11,2026-10
+42,Kuala Lumpur,Malaysia,193.21,+4,2026-10
+43,Tbilisi,Georgia,193.11,-7,2026-10
+44,Thessaloniki,Greece,192.35,-12,2026-10
+45,Buenos Aires,Argentina,186.49,-1,2026-10
+46,Shanghai,China,183.82,-7,2026-10
+47,Athens,Greece,182.79,-2,2026-10
+48,Bangkok,Thailand,182.53,+2,2026-10
+49,Brussels,Belgium,179.99,0,2026-10
+50,Madrid,Spain,177.82,+3,2026-10
+51,Ankara,Türkiye,176.52,-3,2026-10
+52,Chon Buri,Thailand,169.85,+2,2026-10
+53,Zürich,Switzerland,168.01,+2,2026-10
+54,Amsterdam,Netherlands,167.75,-3,2026-10
+55,Budapest,Hungary,167.53,+6,2026-10
+56,Barcelona,Spain,167.31,+6,2026-10
+57,Rabat,Morocco,166.84,+3,2026-10
+58,Johor Bahru,Malaysia,164.55,-2,2026-10
+59,Algiers Province,Algeria,157.34,+4,2026-10
+60,Beijing,China,157.25,-18,2026-10
+61,Delhi,India,155.48,+3,2026-10
+62,Milan,Italy,153.26,-5,2026-10
+63,Toronto,Canada,149.76,+5,2026-10
+64,Santiago de los Caballeros,Dominican Republic,149.1,-5,2026-10
+65,Dublin,Ireland,148.63,+6,2026-10
+66,Berlin,Germany,147.64,+1,2026-10
+67,Vienna,Austria,143.48,+3,2026-10
+68,Hanoi,Vietnam,143.12,-3,2026-10
+69,Casablanca,Morocco,142.28,+4,2026-10
+70,Melbourne,Australia,142.2,-1,2026-10
+71,Sydney,Australia,140.53,+3,2026-10
+72,Kharkiv,Ukraine,139.53,-14,2026-10
+73,Prague,Czechia,138.02,-7,2026-10
+74,Rome,Italy,136.85,-2,2026-10
+75,Geneva,Switzerland,135.92,+2,2026-10
+76,Córdoba,Argentina,135.09,-1,2026-10
+77,Colombo,Sri Lanka,132.09,-1,2026-10
+78,Hamburg,Germany,132.03,0,2026-10
+79,Guatemala City,Guatemala,131.35,+5,2026-10
+80,Tel Aviv-Yafo,Israel,130.13,+2,2026-10
+80,Montreal,Canada,130.13,+3,2026-10
+82,Taipei,Taiwan,129.48,-2,2026-10
+83,Manchester,United Kingdom,125.37,-4,2026-10
+84,Bucharest,Romania,122.28,-3,2026-10
+85,Osaka,Japan,121.76,+2,2026-10
+86,Astana,Kazakhstan,119.83,0,2026-10
+87,Mumbai,India,116.73,+2,2026-10
+88,Baku,Azerbaijan,115.12,-3,2026-10
+89,London,United Kingdom,113.96,+1,2026-10
+90,Almaty,Kazakhstan,113.72,-2,2026-10
+91,New Taipei,Taiwan,109.15,0,2026-10
+92,Samarkand,Uzbekistan,108.52,+3,2026-10
+93,Santiago,Chile,108.24,-1,2026-10
+94,Bekasi,Indonesia,106.01,+2,2026-10
+95,Lima,Peru,104.49,-2,2026-10
+96,Haifa,Israel,103.9,+7,2026-10
+97,Guayaquil,Ecuador,102.96,+2,2026-10
+98,Chișinău,Moldova,100.17,-4,2026-10
+99,Tashkent,Uzbekistan,98.52,-2,2026-10
+100,Manila,Philippines,98.04,-2,2026-10
+101,Arequipa,Peru,95.37,+3,2026-10
+102,Tunis,Tunisia,92.78,+3,2026-10
+103,San José,Costa Rica,92.65,-1,2026-10
+104,Baghdad,Iraq,92.46,-4,2026-10
+105,Mosul,Iraq,91.35,-4,2026-10
+106,South Jakarta,Indonesia,90.37,+3,2026-10
+107,Tokyo,Japan,89.2,+1,2026-10
+108,Yerevan,Armenia,84.76,-1,2026-10
+109,Cape Town,South Africa,83.71,-3,2026-10
+110,Valparaíso,Chile,78.02,+2,2026-10
+111,Davao City,Philippines,77.74,-1,2026-10
+112,Quito,Ecuador,73.46,+2,2026-10
+113,Lagos,Nigeria,72.12,-2,2026-10
+114,Nairobi,Kenya,69.6,-1,2026-10
+115,Bogotá,Colombia,68.78,+2,2026-10
+116,Johannesburg,South Africa,68.14,-1,2026-10
+117,Medellín,Colombia,66.21,-1,2026-10
+118,Sfax,Tunisia,65.8,0,2026-10
+119,Vientiane,Laos,61.2,+3,2026-10
+120,Amman,Jordan,60.73,-1,2026-10
+121,Zarqa,Jordan,59.2,-1,2026-10
+122,Dhaka,Bangladesh,57.96,-1,2026-10
+123,San Pedro Sula,Honduras,54.42,+5,2026-10
+124,Cairo,Egypt,54.06,+1,2026-10
+125,Mombasa,Kenya,53.01,+1,2026-10
+126,Beirut,Lebanon,52.27,+3,2026-10
+127,Alexandria,Egypt,51.97,-3,2026-10
+128,Chattogram,Bangladesh,51.15,+3,2026-10
+129,Bishkek,Kyrgyzstan,50.95,-6,2026-10
+130,Kano,Nigeria,50.04,-3,2026-10
+131,Guadalajara,Mexico,48.96,-1,2026-10
+132,Dar es Salaam,Tanzania,45.77,+1,2026-10
+133,Mexico City,Mexico,44.35,-1,2026-10
+134,Lahore,Pakistan,43.12,+1,2026-10
+135,Karachi,Pakistan,42.51,-1,2026-10
+136,Mwanza,Tanzania,41.84,+9,2026-10
+137,Tegucigalpa,Honduras,41.41,0,2026-10
+138,Maracaibo,Venezuela,40.6,+2,2026-10
+139,Santa Cruz de la Sierra,Bolivia,40.4,0,2026-10
+140,San Salvador,El Salvador,39.04,+1,2026-10
+141,Caracas,Venezuela,37.95,-3,2026-10
+142,Panama City,Panama,37.58,-6,2026-10
+143,Managua,Nicaragua,33.13,+1,2026-10
+144,La Paz,Bolivia,31.22,+4,2026-10
+145,Asunción,Paraguay,29.2,+1,2026-10
+146,Tripoli,Libya,27.45,+1,2026-10
+147,Kabul,Afghanistan,21.83,+3,2026-10
+148,Misrata,Libya,18.39,+3,2026-10
+149,Herat,Afghanistan,17.97,0,2026-10

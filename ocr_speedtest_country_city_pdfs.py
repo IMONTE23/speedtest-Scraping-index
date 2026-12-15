@@ -122,6 +122,9 @@ EXPLICIT_COUNTRY_FIXES = {
     "tajikstan": "Tajikistan",
     "swwitzerland": "Switzerland",
     "dominican": "Dominican Republic",
+    "dr congo": "Democratic Republic of the Congo",
+    "cie": "Chile",
+    "chie": "Chile",
 }
 
 CITIES_BY_COUNTRY = {
@@ -225,6 +228,7 @@ CITIES_BY_COUNTRY = {
     "South Korea": ["Busan", "Seoul"],
     "Spain": ["Barcelona", "Madrid"],
     "Sri Lanka": ["Colombo"],
+    "Sudan": ["Khartoum", "Nyala"],
     "Sweden": ["Gothenburg", "Stockholm"],
     "Switzerland": ["Geneva", "Zürich"],
     "Taiwan": ["New Taipei", "Taipei"],
@@ -270,6 +274,9 @@ EXPLICIT_CITY_FIXES = {
     "asuncion": "Asunción",
     "san jose": "San José",
     "valparaiso": "Valparaíso",
+    "valpas": "Valparaíso",
+    "valparso": "Valparaíso",
+    "soffa": "Sofia",
     "krakow": "Kraków",
 }
 
@@ -372,6 +379,8 @@ def split_city_country(raw_text: str) -> tuple[str, str]:
                 best_country = cand
         if best_country:
             city = resolve_city(" ".join(tokens[:best_k]), best_country)
+            if best_score < 85 and city in UNIQUE_CITY_TO_COUNTRY:
+                best_country = UNIQUE_CITY_TO_COUNTRY[city]
             return city, best_country
 
     return cleaned, ""
@@ -435,7 +444,7 @@ def inspect_page_header(full: np.ndarray) -> tuple[str, str]:
     if h < 4000:
         return "other", ""
 
-    hdr_crop = full[int(w * 0.07) : int(w * 0.22), int(w * 0.20) : int(w * 0.80)]
+    hdr_crop = full[int(w * 0.05) : int(w * 0.30), int(w * 0.10) : int(w * 0.85)]
     res, _ = engine(hdr_crop)
     lines = [item[1] for item in (res or [])]
     joined = " ".join(lines)
@@ -686,8 +695,9 @@ def extract_table(
     crops = []
     meta = []
     prev_yb = None
+    first_gap = (bars[1] - bars[0]) if len(bars) >= 2 else 70
     for idx, yb in enumerate(bars):
-        gap = (yb - prev_yb) if prev_yb is not None else 70
+        gap = (yb - prev_yb) if prev_yb is not None else first_gap
         y_top = yb - min(gap - 8, 72)
         y_bot = yb - 10
         prev_yb = yb
@@ -785,7 +795,7 @@ def extract_page_pair(full: np.ndarray, yyyy_mm: str, is_city: bool) -> tuple[li
 
 
 def process_pdf(pdf_path: pathlib.Path) -> dict | None:
-    """Process a PDF containing Country Speeds and City Speeds pages."""
+    """Process a PDF containing Country Speeds and/or City Speeds pages."""
     t0 = time.time()
     reader = pypdf.PdfReader(pdf_path)
     fallback_period = parse_period_from_text(pdf_path.stem)
@@ -793,14 +803,34 @@ def process_pdf(pdf_path: pathlib.Path) -> dict | None:
     country_img = None
     city_img = None
     detected_period = ""
+    seen_xobjs = set()
+    low_name = pdf_path.name.lower()
 
     for page in reader.pages:
+        resources = page.get("/Resources")
+        xobjs = resources.get_object().get("/XObject") if resources else None
+        if xobjs:
+            sig = tuple(
+                sorted(
+                    (k, getattr(ref, "idnum", id(ref)))
+                    for k, ref in xobjs.get_object().items()
+                )
+            )
+            if sig in seen_xobjs:
+                continue
+            seen_xobjs.add(sig)
+
         img = load_page_image(page)
         if img is None or img.shape[0] < 4000:
             continue
         kind, period = inspect_page_header(img)
         if period and not detected_period:
             detected_period = period
+        if kind == "other":
+            if "by country" in low_name and country_img is None:
+                kind = "country"
+            elif "by city" in low_name and city_img is None:
+                kind = "city"
         if kind == "country" and country_img is None:
             country_img = img
         elif kind == "city" and city_img is None:
@@ -808,18 +838,20 @@ def process_pdf(pdf_path: pathlib.Path) -> dict | None:
 
     if city_img is None and country_img is None:
         return None
-    if city_img is None:
-        print(f"Skipping {pdf_path.name} (Country-only PDF, no City Speeds page found).")
-        return None
 
     yyyy_mm = detected_period or fallback_period or datetime.now().strftime("%Y-%m")
     print(f"Processing '{pdf_path.name}' -> period {yyyy_mm} ...")
 
-    c_mob, c_fix = ([], [])
-    if country_img is not None:
-        c_mob, c_fix = extract_page_pair(country_img, yyyy_mm, is_city=False)
-
-    city_mob, city_fix = extract_page_pair(city_img, yyyy_mm, is_city=True)
+    c_mob, c_fix = (
+        extract_page_pair(country_img, yyyy_mm, is_city=False)
+        if country_img is not None
+        else ([], [])
+    )
+    city_mob, city_fix = (
+        extract_page_pair(city_img, yyyy_mm, is_city=True)
+        if city_img is not None
+        else ([], [])
+    )
 
     elapsed = time.time() - t0
     print(
@@ -870,27 +902,32 @@ def main() -> None:
     if args.pdf:
         candidate_pdfs = [pathlib.Path(p) for p in args.pdf]
     else:
-        candidate_pdfs = [
-            p
-            for p in sorted(INPUT_DIR.glob("*.pdf"))
-            if "by country" not in p.name.lower()
-        ]
+        candidate_pdfs = sorted(INPUT_DIR.glob("*.pdf"))
 
     if not candidate_pdfs:
-        print(f"No Country+City PDF files found in {INPUT_DIR}")
+        print(f"No PDF files found in {INPUT_DIR}")
         return
 
-    results = []
+    by_period: dict[str, dict] = {}
     for pdf_path in candidate_pdfs:
         res = process_pdf(pdf_path)
         if res is not None:
-            results.append(res)
+            ym = res["yyyy_mm"]
+            if ym not in by_period:
+                by_period[ym] = {
+                    "mobile": [],
+                    "fixed": [],
+                    "city_mobile": [],
+                    "city_fixed": [],
+                }
+            by_period[ym]["mobile"].extend(res["mobile"])
+            by_period[ym]["fixed"].extend(res["fixed"])
+            by_period[ym]["city_mobile"].extend(res["city_mobile"])
+            by_period[ym]["city_fixed"].extend(res["city_fixed"])
 
-    if not results:
-        print("No PDFs with City Speeds were found to process.")
+    if not by_period:
+        print("No Country or City Speeds PDFs were found to process.")
         return
-
-    results.sort(key=lambda r: r["yyyy_mm"])
 
     all_mobile = []
     all_fixed = []
@@ -898,8 +935,9 @@ def main() -> None:
     all_city_fixed = []
     periods = []
 
-    for r in results:
-        periods.append(r["yyyy_mm"])
+    for ym in sorted(by_period.keys()):
+        r = by_period[ym]
+        periods.append(ym)
         all_mobile.extend(r["mobile"])
         all_fixed.extend(r["fixed"])
         all_city_mobile.extend(r["city_mobile"])
