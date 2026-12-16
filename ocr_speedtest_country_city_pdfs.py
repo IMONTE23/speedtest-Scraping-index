@@ -21,7 +21,10 @@ from rapidocr_onnxruntime import RapidOCR
 BASE_DIR = pathlib.Path(__file__).resolve().parent
 INPUT_DIR = BASE_DIR / "input" if (BASE_DIR / "input").exists() else BASE_DIR / "Speedtest Data pdf"
 OUTPUT_DIR = BASE_DIR / "output"
+EXCEL_OUTPUT_DIR = OUTPUT_DIR / "excel"
 CSV_OUTPUT_DIR = OUTPUT_DIR / "csv"
+CSV_COUNTRY_DIR = CSV_OUTPUT_DIR / "country"
+CSV_CITY_DIR = CSV_OUTPUT_DIR / "city"
 
 MONTH_MAP = {
     "january": "01",
@@ -85,8 +88,8 @@ CANONICAL_COUNTRIES = {
     "Uzbekistan", "Vanuatu", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe",
 }
 
-for _csv_file in list(CSV_OUTPUT_DIR.glob("speedtest_mobile_*.csv")) + list(
-    CSV_OUTPUT_DIR.glob("speedtest_fixed_broadband_*.csv")
+for _csv_file in list(CSV_OUTPUT_DIR.rglob("speedtest_mobile_*.csv")) + list(
+    CSV_OUTPUT_DIR.rglob("speedtest_fixed_broadband_*.csv")
 ):
     if "city" in _csv_file.name:
         continue
@@ -947,8 +950,8 @@ def main() -> None:
     country_fields = ["rank", "country", "download_mbps", "rank_change", "yyyy-mm"]
     city_fields = ["rank", "city", "country", "download_mbps", "rank_change", "yyyy-mm"]
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    excel_path = OUTPUT_DIR / f"speedtest_country_city_{suffix}.xlsx"
+    EXCEL_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    excel_path = EXCEL_OUTPUT_DIR / f"speedtest_country_city_{suffix}.xlsx"
 
     wb = Workbook()
     sheets_spec = [
@@ -970,10 +973,10 @@ def main() -> None:
         print(f"  - Sheet '{sheet_name}': {len(rows)} rows")
 
     csv_specs = [
-        (CSV_OUTPUT_DIR / f"speedtest_mobile_{suffix}.csv", all_mobile, country_fields),
-        (CSV_OUTPUT_DIR / f"speedtest_fixed_broadband_{suffix}.csv", all_fixed, country_fields),
-        (CSV_OUTPUT_DIR / f"speedtest_city_mobile_{suffix}.csv", all_city_mobile, city_fields),
-        (CSV_OUTPUT_DIR / f"speedtest_city_fixed_broadband_{suffix}.csv", all_city_fixed, city_fields),
+        (CSV_COUNTRY_DIR / f"speedtest_mobile_{suffix}.csv", all_mobile, country_fields),
+        (CSV_COUNTRY_DIR / f"speedtest_fixed_broadband_{suffix}.csv", all_fixed, country_fields),
+        (CSV_CITY_DIR / f"speedtest_city_mobile_{suffix}.csv", all_city_mobile, city_fields),
+        (CSV_CITY_DIR / f"speedtest_city_fixed_broadband_{suffix}.csv", all_city_fixed, city_fields),
     ]
     for path, rows, fields in csv_specs:
         write_csv(rows, fields, path)

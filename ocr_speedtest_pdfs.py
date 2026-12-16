@@ -18,13 +18,15 @@ from rapidfuzz import process, fuzz
 BASE_DIR = pathlib.Path(__file__).resolve().parent
 PDF_DIR = BASE_DIR / "Speedtest Data pdf"
 OUTPUT_DIR = BASE_DIR / "output"
+EXCEL_OUTPUT_DIR = OUTPUT_DIR / "excel"
 CSV_OUTPUT_DIR = OUTPUT_DIR / "csv"
+CSV_COUNTRY_DIR = CSV_OUTPUT_DIR / "country"
 
 engine = RapidOCR()
 
 # Load canonical countries from 2026-09 CSVs + known Speedtest countries
 CANONICAL_COUNTRIES = set()
-for f in list(CSV_OUTPUT_DIR.glob("*.csv")) + list(OUTPUT_DIR.glob("*.csv")):
+for f in list(CSV_OUTPUT_DIR.rglob("*.csv")) + list(OUTPUT_DIR.glob("*.csv")):
     with open(f, encoding="utf-8") as fp:
         for row in csv.DictReader(fp):
             if row.get("country"):
@@ -493,13 +495,31 @@ def main():
         all_mobile.extend(mob_rows)
         all_fixed.extend(fix_rows)
 
-    # Append 2026-09 data if present in output/speedtest_mobile_271026.csv and speedtest_fixed_broadband_271026.csv
-    mob_sep_csv = CSV_OUTPUT_DIR / "speedtest_mobile_271026.csv"
-    if not mob_sep_csv.exists():
-        mob_sep_csv = OUTPUT_DIR / "speedtest_mobile_271026.csv"
-    fix_sep_csv = CSV_OUTPUT_DIR / "speedtest_fixed_broadband_271026.csv"
-    if not fix_sep_csv.exists():
-        fix_sep_csv = OUTPUT_DIR / "speedtest_fixed_broadband_271026.csv"
+    # Append 2026-09 data if present in output/csv/country/speedtest_mobile_271026.csv and speedtest_fixed_broadband_271026.csv
+    mob_sep_csv = next(
+        (
+            p
+            for p in (
+                CSV_COUNTRY_DIR / "speedtest_mobile_271026.csv",
+                CSV_OUTPUT_DIR / "speedtest_mobile_271026.csv",
+                OUTPUT_DIR / "speedtest_mobile_271026.csv",
+            )
+            if p.exists()
+        ),
+        CSV_COUNTRY_DIR / "speedtest_mobile_271026.csv",
+    )
+    fix_sep_csv = next(
+        (
+            p
+            for p in (
+                CSV_COUNTRY_DIR / "speedtest_fixed_broadband_271026.csv",
+                CSV_OUTPUT_DIR / "speedtest_fixed_broadband_271026.csv",
+                OUTPUT_DIR / "speedtest_fixed_broadband_271026.csv",
+            )
+            if p.exists()
+        ),
+        CSV_COUNTRY_DIR / "speedtest_fixed_broadband_271026.csv",
+    )
     if mob_sep_csv.exists():
         with open(mob_sep_csv, encoding="utf-8") as fp:
             sep_mob = []
@@ -533,10 +553,10 @@ def main():
             all_fixed.extend(sep_fix)
 
     # Save combined Excel file and CSV files
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    EXCEL_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     fieldnames = ["rank", "country", "download_mbps", "rank_change", "yyyy-mm"]
 
-    excel_path = OUTPUT_DIR / "speedtest_global_index_2026_02_to_09.xlsx"
+    excel_path = EXCEL_OUTPUT_DIR / "speedtest_global_index_2026_02_to_09.xlsx"
     wb = Workbook()
     ws_mob = wb.active
     ws_mob.title = "mobile"
@@ -555,9 +575,9 @@ def main():
     print(f"  - Sheet 'fixed':  {len(all_fixed)} rows")
 
     # Also update/write combined CSVs for convenience
-    CSV_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    mob_csv_out = CSV_OUTPUT_DIR / "speedtest_mobile_2026_02_to_09.csv"
-    fix_csv_out = CSV_OUTPUT_DIR / "speedtest_fixed_broadband_2026_02_to_09.csv"
+    CSV_COUNTRY_DIR.mkdir(parents=True, exist_ok=True)
+    mob_csv_out = CSV_COUNTRY_DIR / "speedtest_mobile_2026_02_to_09.csv"
+    fix_csv_out = CSV_COUNTRY_DIR / "speedtest_fixed_broadband_2026_02_to_09.csv"
     for path, rows in [(mob_csv_out, all_mobile), (fix_csv_out, all_fixed)]:
         with open(path, "w", newline="", encoding="utf-8") as fp:
             writer = csv.DictWriter(fp, fieldnames=fieldnames)

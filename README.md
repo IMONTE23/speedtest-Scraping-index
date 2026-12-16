@@ -8,16 +8,41 @@
 
 ```text
 speedtest-Scraping-index/
-├── scrape_speedtest_global_index.py    # ดึงข้อมูล Country Speeds ล่าสุดจากหน้าเว็บ (DrissionPage + BS4)
-├── ocr_speedtest_country_city_pdfs.py  # อ่าน PDF รูปแบบใหม่ (Country Speeds + City Speeds) ด้วย OCR
-├── ocr_speedtest_pdfs.py               # อ่าน PDF ย้อนหลังแบบ Country-only (2026-02 ถึง 08) รวมกับ 2026-09
-├── debug_period.py                     # สคริปต์ช่วยตรวจสอบตำแหน่งข้อความเดือน/ปีใน HTML หน้าเว็บ
-├── speedtest-chrome-extension/         # Chrome Extension (Manifest V3) สำหรับดึงข้อมูลจากหน้าเว็บ 1-Click
-├── input/                              # โฟลเดอร์เก็บไฟล์ PDF ต้นฉบับสำหรับงาน OCR
-├── output/                             # โฟลเดอร์ผลลัพธ์ไฟล์ Excel (.xlsx) และ Dashboard
-│   └── csv/                            # โฟลเดอร์ผลลัพธ์ไฟล์ CSV แยกตามประเภท
-└── README.md                           # คู่มือการใช้งานฉบับนี้
+├── scrape_speedtest_global_index.py              # ดึงข้อมูล Country Speeds ล่าสุดจากหน้าเว็บ (DrissionPage + BS4)
+├── ocr_speedtest_country_city_pdfs.py            # อ่าน PDF ทั้งหมดใน input/ (Country + City Speeds) ด้วย OCR
+├── ocr_speedtest_pdfs.py                         # อ่าน PDF ย้อนหลังแบบ Country-only (2026-02 ถึง 08) รวมกับ 2026-09
+├── debug_period.py                               # สคริปต์ช่วยตรวจสอบตำแหน่งข้อความเดือน/ปีใน HTML หน้าเว็บ
+├── prompt_digital_infrastructure_policy_report.md # Master Prompt สำหรับสร้างรายงานวิเคราะห์เชิงนโยบาย
+├── speedtest-chrome-extension/                   # Chrome Extension (Manifest V3) สำหรับดึงข้อมูลจากหน้าเว็บ 1-Click
+├── input/                                        # โฟลเดอร์เก็บไฟล์ PDF ต้นฉบับสำหรับงาน OCR
+├── output/                                       # โฟลเดอร์เก็บผลลัพธ์ทั้งหมด แยกตามประเภทไฟล์
+│   ├── excel/                                    # ไฟล์ Excel รวมหลายชีต (.xlsx)
+│   ├── csv/
+│   │   ├── country/                              # ไฟล์ CSV ข้อมูลระดับประเทศ (mobile / fixed_broadband)
+│   │   └── city/                                 # ไฟล์ CSV ข้อมูลระดับเมือง (city_mobile / city_fixed_broadband)
+│   ├── reports/                                  # รายงานวิเคราะห์เชิงนโยบาย (.md)
+│   └── dashboards/                               # แดชบอร์ดสรุปผลแบบโต้ตอบ (.html)
+└── README.md                                     # คู่มือการใช้งานฉบับนี้
 ```
+
+---
+
+## โครงสร้างโฟลเดอร์ผลลัพธ์ (Output Structure)
+
+ไฟล์ผลลัพธ์ทั้งหมดจะถูกจัดเก็บแยกหมวดหมู่ภายในโฟลเดอร์ `output/` ดังนี้:
+
+| โฟลเดอร์ | ประเภทไฟล์ | คำอธิบาย |
+| :--- | :--- | :--- |
+| `output/excel/` | `.xlsx` | ไฟล์สมุดงาน Excel รวมหลายชีต (`mobile`, `fixed` และ `city_mobile`, `city_fixed`) |
+| `output/csv/country/` | `.csv` | ไฟล์ CSV อันดับความเร็วระดับประเทศ (`speedtest_mobile_*`, `speedtest_fixed_broadband_*`) |
+| `output/csv/city/` | `.csv` | ไฟล์ CSV อันดับความเร็วระดับเมือง (`speedtest_city_mobile_*`, `speedtest_city_fixed_broadband_*`) |
+| `output/reports/` | `.md` | รายงานวิเคราะห์เศรษฐกิจและนโยบายโครงสร้างพื้นฐานดิจิทัล (`digital_infrastructure_policy_report_*`) |
+| `output/dashboards/` | `.html` | แดชบอร์ดแสดงผลวิเคราะห์ข้อมูลเชิงภาพ (`speedtest_dashboard_*`) |
+
+**รูปแบบการตั้งชื่อช่วงเวลาในไฟล์:**
+- `<YYYY_MM>` สำหรับข้อมูลเดือนเดียว (เช่น `2026_10`)
+- `<YYYY_MM_to_MM>` สำหรับข้อมูลรวมหลายเดือนภายในปีเดียวกัน (เช่น `2026_02_to_09`, `2026_02_to_10`)
+- `<ddmmyy>` สำหรับไฟล์ที่ Scrape จากหน้าเว็บตามวันที่ดึงข้อมูล (เช่น `271026`)
 
 ---
 
@@ -64,37 +89,38 @@ speedtest-Scraping-index/
    python scrape_speedtest_global_index.py --headed
    ```
 3. **ผลลัพธ์ที่ได้:**
-   - Excel รวม 2 ชีต (`mobile`, `fixed`): `output/speedtest_global_index_<ddmmyy>.xlsx`
-   - CSV แยก 2 ไฟล์: `output/csv/speedtest_mobile_<ddmmyy>.csv` และ `output/csv/speedtest_fixed_broadband_<ddmmyy>.csv`
+   - Excel รวม 2 ชีต (`mobile`, `fixed`): `output/excel/speedtest_global_index_<ddmmyy>.xlsx`
+   - CSV แยก 2 ไฟล์ใน `output/csv/country/`: `speedtest_mobile_<ddmmyy>.csv` และ `speedtest_fixed_broadband_<ddmmyy>.csv`
    - คอลัมน์: `rank`, `country`, `download_mbps`, `rank_change`, `yyyy-mm`
 
 ---
 
 ### วิธีที่ 2: แปลงไฟล์ PDF ที่มีทั้ง Country Speeds และ City Speeds (`ocr_speedtest_country_city_pdfs.py`)
-เหมาะสำหรับไฟล์ PDF ที่แคปหน้าเว็บเต็มหน้า (Full-page Screenshot -> PDF) โดยมีทั้งหน้า **Median Country Speeds** และ **Median City Speeds** (เช่น `input/Speedtest index October (Global,City,Thailand).pdf`)
+เหมาะสำหรับไฟล์ PDF ที่แคปหน้าเว็บเต็มหน้า (Full-page Screenshot -> PDF) โดยมีทั้งหน้า **Median Country Speeds** และ **Median City Speeds** (เช่น `input/10-Speedtest index October (Global,City,Thailand).pdf` รวมถึงไฟล์ `by Country.pdf` และ `by City.pdf` ใน `input/`)
 
 1. **เตรียมไฟล์ PDF ต้นฉบับ:**
-   - นำไฟล์ PDF มาวางในโฟลเดอร์ `input/` (สคริปต์จะข้ามไฟล์ที่ชื่อมีคำว่า `by country` เพื่อไม่ให้ชนกับไฟล์รูปแบบเก่า)
+   - นำไฟล์ PDF มาวางในโฟลเดอร์ `input/` (รองรับทั้งไฟล์ที่รวมหลายหน้าในไฟล์เดียว และไฟล์ที่แยกเป็น `by Country` / `by City` โดยสคริปต์จะจัดกลุ่มรวมตามเดือนให้อัตโนมัติ)
    - ตัวอย่างหน้า PDF ที่รองรับ: หน้าแสดงตาราง `Median Country Speeds` และ `Median City Speeds` (หากใน PDF มีหน้าการ์ดสรุปรายเมือง เช่น หน้า 3 ของ Bangkok สคริปต์จะข้ามหน้าการ์ดนั้นให้โดยอัตโนมัติ)
 2. **สั่งรันสคริปต์:**
-   - สแกนทุกไฟล์ PDF รูปแบบใหม่ใน `input/` อัตโนมัติ:
+   - สแกนทุกไฟล์ PDF ใน `input/` อัตโนมัติ:
      ```powershell
      uv run --with pypdf --with opencv-python --with openpyxl --with rapidocr-onnxruntime --with rapidfuzz python ocr_speedtest_country_city_pdfs.py
      ```
    - หรือระบุไฟล์ PDF เฉพาะเจาะจงด้วย `--pdf`:
      ```powershell
-     uv run --with pypdf --with opencv-python --with openpyxl --with rapidocr-onnxruntime --with rapidfuzz python ocr_speedtest_country_city_pdfs.py --pdf "input/Speedtest index October (Global,City,Thailand).pdf"
+     uv run --with pypdf --with opencv-python --with openpyxl --with rapidocr-onnxruntime --with rapidfuzz python ocr_speedtest_country_city_pdfs.py --pdf "input/10-Speedtest index October (Global,City,Thailand).pdf"
      ```
    *(หากใช้ `venv` สามารถรัน `python ocr_speedtest_country_city_pdfs.py` ได้เลย)*
-3. **ผลลัพธ์ที่ได้:**
-   - **Excel รวม 4 ชีต:** `output/speedtest_country_city_<YYYY_MM>.xlsx`
+3. **ผลลัพธ์ที่ได้:** (แทน `<suffix>` ด้วย `<YYYY_MM>` หรือ `<YYYY_MM_to_MM>` เช่น `2026_10` หรือ `2026_02_to_10`)
+   - **Excel รวม 4 ชีต:** `output/excel/speedtest_country_city_<suffix>.xlsx`
      - ชีต `mobile` และ `fixed`: `rank`, `country`, `download_mbps`, `rank_change`, `yyyy-mm`
      - ชีต `city_mobile` และ `city_fixed`: `rank`, `city`, `country`, `download_mbps`, `rank_change`, `yyyy-mm`
-   - **CSV แยก 4 ไฟล์ใน `output/csv/`:**
-     - `speedtest_mobile_<YYYY_MM>.csv`
-     - `speedtest_fixed_broadband_<YYYY_MM>.csv`
-     - `speedtest_city_mobile_<YYYY_MM>.csv`
-     - `speedtest_city_fixed_broadband_<YYYY_MM>.csv`
+   - **CSV ระดับประเทศใน `output/csv/country/`:**
+     - `speedtest_mobile_<suffix>.csv`
+     - `speedtest_fixed_broadband_<suffix>.csv`
+   - **CSV ระดับเมืองใน `output/csv/city/`:**
+     - `speedtest_city_mobile_<suffix>.csv`
+     - `speedtest_city_fixed_broadband_<suffix>.csv`
 
 ---
 
@@ -104,15 +130,15 @@ speedtest-Scraping-index/
 1. **เตรียมโฟลเดอร์และไฟล์ก่อนรัน:**
    - สคริปต์นี้อ่าน PDF จากโฟลเดอร์ `Speedtest Data pdf/` (ชื่อไฟล์ต้องขึ้นต้นด้วย `<เลขเดือน>-<ปี>` เช่น `2-2026 ...pdf`)
    - หากไฟล์ PDF ปัจจุบันอยู่ใน `input/` ให้คัดลอกไฟล์ `2-2026` ถึง `8-2026` ไปไว้ที่ `Speedtest Data pdf/` ก่อน
-   - (ทางเลือก) หากต้องการรวมข้อมูลเดือน `2026-09` ด้วย ต้องมีไฟล์ `speedtest_mobile_271026.csv` และ `speedtest_fixed_broadband_271026.csv` อยู่ใน `output/csv/` หรือ `output/`
+   - (ทางเลือก) หากต้องการรวมข้อมูลเดือน `2026-09` ด้วย ต้องมีไฟล์ `speedtest_mobile_271026.csv` และ `speedtest_fixed_broadband_271026.csv` อยู่ใน `output/csv/country/` (หรือ `output/csv/` / `output/`)
 2. **สั่งรันสคริปต์:**
    ```powershell
    uv run --with pypdf --with opencv-python --with openpyxl --with rapidocr-onnxruntime --with rapidfuzz python ocr_speedtest_pdfs.py
    ```
 3. **ผลลัพธ์ที่ได้:**
-   - `output/speedtest_global_index_2026_02_to_09.xlsx` (ชีต `mobile`, `fixed`)
-   - `output/csv/speedtest_mobile_2026_02_to_09.csv`
-   - `output/csv/speedtest_fixed_broadband_2026_02_to_09.csv`
+   - `output/excel/speedtest_global_index_2026_02_to_09.xlsx` (ชีต `mobile`, `fixed`)
+   - `output/csv/country/speedtest_mobile_2026_02_to_09.csv`
+   - `output/csv/country/speedtest_fixed_broadband_2026_02_to_09.csv`
 
 ---
 
